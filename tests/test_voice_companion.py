@@ -234,6 +234,15 @@ def test_sharing_on_the_network_needs_a_password(studio):
         web_app.serve(vs, "0.0.0.0", 0, **kwargs).server_close()
 
 
+def test_a_busy_port_is_explained_not_a_traceback(studio):
+    taken = ThreadingHTTPServer(("127.0.0.1", 0), BaseHTTPRequestHandler)
+    try:
+        with pytest.raises(SystemExit, match="already in use.*may already be running"):
+            web_app.serve(VoiceStudio(studio.url, api_key=""), "127.0.0.1", taken.server_port)
+    finally:
+        taken.server_close()
+
+
 # ── Telegram bot ─────────────────────────────────────────────────────────────
 
 class FakeTelegram:

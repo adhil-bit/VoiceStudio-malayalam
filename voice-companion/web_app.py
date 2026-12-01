@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import base64
 import binascii
+import errno
 import hmac
 import ipaddress
 import json
@@ -153,6 +154,15 @@ def serve(vs: VoiceStudio, host: str = "127.0.0.1", port: int = 3910,
             f"Refusing to share the page on {host} without a password: anyone who can "
             "reach it could clone voices with your computer. Pass --password (or set "
             "VOICE_WEB_PASSWORD), or --no-password if this network is yours alone.")
-    httpd = ThreadingHTTPServer((host, port), make_handler(vs, password))
+    try:
+        httpd = ThreadingHTTPServer((host, port), make_handler(vs, password))
+    except OSError as exc:
+        if exc.errno != errno.EADDRINUSE:
+            raise
+        shown = "127.0.0.1" if host in ("0.0.0.0", "::", "") else host
+        raise SystemExit(
+            f"Port {port} is already in use. The page may already be running: open "
+            f"http://{shown}:{port}. Otherwise stop what uses that port, or pass "
+            f"--port {port + 1}.") from None
     httpd.daemon_threads = True
     return httpd
