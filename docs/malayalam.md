@@ -78,6 +78,20 @@ runs the same Indic Parler-TTS / MMS-TTS engine code on a GitHub runner:
 3. Upload the exported reel as `reels/reel.mp4`, or run the workflow by hand.
 4. Download `final_reel.mp4` (and each line's WAV) from the run's **Artifacts**, or from the `reel-output` branch.
 
+## Web page and Telegram bot
+
+`voice-companion/` turns text into Malayalam speech from a browser or a
+Telegram chat, in a built-in voice (Anjali, Anju, Harish) or in the voice of a
+clip you upload, record or send as a voice message. It forwards to your running
+VoiceStudio and needs only Python:
+
+```bash
+python voice-companion web                                   # http://127.0.0.1:3910
+TELEGRAM_BOT_TOKEN='…' python voice-companion telegram --allow <your user ID>
+```
+
+Setup, passwords and privacy notes: [voice-companion/README.md](../voice-companion/README.md).
+
 ## Open Malayalam speech datasets
 
 For fine-tuning or evaluating a model. Check each licence before commercial

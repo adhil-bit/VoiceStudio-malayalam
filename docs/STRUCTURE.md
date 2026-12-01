@@ -96,6 +96,8 @@ VoiceStudio/
 │   ├── check-docs-drift.py      checks docs-drift.yml against authoritative docs/features.yaml
 │   └── build-omnivoice-tts.sh   produces the sidecars stored under bin/
 │
+├── voice-companion/             ⟵ standalone web page and Telegram bot that speak text through a
+│                                running VoiceStudio's /generate (see voice-companion/README.md)
 ├── bin/                         ⟵ one precompiled omnivoice-tts sidecar for each supported platform
 ├── .agents/skills/              ⟵ real-file canonical skills whose revisions are locked in skills-lock.json
 ├── skills/                      ⟵ distributable voicestudio and voicestudio-maintainer skill packages
